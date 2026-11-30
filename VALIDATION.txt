@@ -1,0 +1,44 @@
+MinimizeToTray Clean 1.0.0
+Date: 2026-11-30 (client date)
+Target: Windows 10/11, .NET Framework 4.8, AnyCPU
+Build: Microsoft .NET Framework csc.exe, optimize+, warnaserror+, debug-
+Dependencies: only Windows user32.dll and built-in .NET Framework libraries
+
+45 automated checks passed:
+- Default and invalid/duplicate hotkeys
+- Settings serialization and atomic file replacement
+- CLI commands and invalid argument rejection
+- All six embedded languages and English fallback
+- Desktop/shell guard and invalid HWND rejection
+- Actual hide/show/restore-all of isolated native test windows
+- Journal persistence, reload and restoration
+- Ordered restore and PID/process-start-time verification
+- Separate target process: title hide/show and process-name hide
+- Tray context disposal/recreation: recovery of the target's hidden window
+- WM_COPYDATA commands and validation
+- Settings window construction and visual render inspected
+- Maximized state retention
+- Actual hotkey registration, collision and unregister/re-register
+- Closed target pruning
+
+Tests were run outside the sandbox because the sandbox denies RegisterHotKey.
+Only owned test windows/processes were manipulated. Autostart was not changed.
+Forced Alt+F4 was not executed against a real application.
+Multi-monitor, Windows session shutdown, startup registration, elevation,
+non-Russian UI layout and every third-party app were not tested end-to-end.
+
+Final EXE SHA256:
+2E85560F6230F7072D5448799A9C5D6EC37B2A056FE4227890BEDA9E0CB58B64
+
+Local Microsoft Defender scan:
+Platform executable: 4.18.26100.4-0\MpCmdRun.exe
+Arguments: -Scan -ScanType 3 -File MinimizeToTray.Clean.exe -DisableRemediation
+Exit code: 0
+Output: Scan starting... Scan finished. Scanning ... found no threats.
+No exclusions were added; protection was not disabled.
+No VirusTotal upload or remote scan was performed.
+Authenticode: no publisher certificate provided; unsigned build.
+
+The bundled .NET Framework compiler does not support /deterministic.
+Rebuilding may produce a different binary hash due to compiler timestamps.
+Hashes identify this exact build and are not publisher authentication.

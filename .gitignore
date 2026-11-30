@@ -1,0 +1,11 @@
+# Build products belong in release assets.
+*.exe
+*.zip
+*.pdb
+*.new
+bin/
+obj/
+TestResults/
+settings.json
+windows.json
+errors.log
